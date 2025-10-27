@@ -8,10 +8,10 @@ const required = requireFields(["title", "location", "event_date", "ticket_price
 const numeric = numericFields(["ticket_price", "seats"]);
 const dateCheck = dateField("event_date");
 
-router.get("/", EventController.getAll);
-router.get("/:id", EventController.getById);
-router.post("/", required, numeric, dateCheck, EventController.create);
-router.put("/:id", required, numeric, dateCheck, EventController.update);
-router.delete("/:id", EventController.remove);
+router.get("/events", EventController.getAll); 
+router.get("/events/:id", EventController.getById);
+router.post("/events", required, numeric, dateCheck, EventController.create);
+router.put("/events/:id", required, numeric, dateCheck, EventController.update);
+router.delete("/events/:id", EventController.remove);
 
 export default router;
